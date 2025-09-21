@@ -13,21 +13,51 @@ Display the total number of rooms, the number of occupied rooms, the number of u
 
 NOTE: It is traditional that American buildings do not have a 13th floor!  The loop should skip the entire 13th iteration.
 
-INPUT VALIDATION: Remember not to accept numbers less than 0 or greater than 6 for the number of occupied rooms per floor.
+INPUT VALIDATION: Remember not to accept numbers less than 0 or greater than 6 for the number of occupied rooms per floor.*/
 
- 
 
-2.  Random Number Guessing Game
+#include <iostream>
+#include <iomanip>  
+using namespace std;
 
-Write a program that generates a random number between 1 and 100 and asks the user to guess what the number is.  
+int main() {
+    const int FLOORS = 16;
+    const int MAX_OCCUPIED = 6;
+    int totalOccupied = 0;
+    int totalRooms = FLOORS * MAX_OCCUPIED;  // initially include all floors
+    int occupied;
+    
+    // Subtract out the 13th floor since it does not exist
+    totalRooms -= MAX_OCCUPIED;
 
-If the user's guess is higher than the random number, the program should display "Too high, try again."  
+    for (int floor = 1; floor <= FLOORS; ++floor) {
+        if (floor == 13) {
+            continue; // skip the 13th floor
+        }
 
-If the user's guess is lower than the random number the program should display "Too low, try again."  
+        cout << "Enter number of occupied apartments on floor " << floor
+             << " (0-" << MAX_OCCUPIED << "): ";
+        cin >> occupied;
 
-The program should use a do-while loop that repeats until the user guesses the number correctly.  
+        // input validation
+        while (occupied < 0 || occupied > MAX_OCCUPIED) {
+            cout << "Invalid input. Please enter a value between 0 and "
+                 << MAX_OCCUPIED << ": ";
+            cin >> occupied;
+        }
 
-The program should also employ a while loop that keeps track of the number of guesses made by the user and, once the user guesses the number correctly, displays the number of guesses the user made.
+        totalOccupied += occupied;
+    }
 
- 
-*/
+    int unoccupied = totalRooms - totalOccupied;
+    double percent = (static_cast<double>(totalOccupied) / totalRooms) * 100.0;
+
+    cout << "\n---- Apartment Building Report ----\n";
+    cout << "Total rooms:       " << totalRooms << endl;
+    cout << "Occupied rooms:    " << totalOccupied << endl;
+    cout << "Unoccupied rooms:  " << unoccupied << endl;
+    cout << fixed << setprecision(2);
+    cout << "Percent occupied:  " << percent << "%" << endl;
+
+    return 0;
+}
